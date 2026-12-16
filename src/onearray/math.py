@@ -5,7 +5,7 @@ from ._backend import (
     torch_tensor_types,
 )
 
-__all__ = ["sum", "exp", "abs"]
+__all__ = ["sum", "exp", "abs", "sqrt"]
 
 
 def sum(arr, axis=None, keepdims=False):
@@ -100,3 +100,12 @@ def abs(arr):
         return torch.abs(arr)
     else:
         raise TypeError("Input must be a numpy array or torch tensor")
+
+
+def sqrt(arr):
+    """Return the elementwise square root, preserving the input backend."""
+    if isinstance(arr, numpy_array_types):
+        return require_numpy().sqrt(arr)
+    if isinstance(arr, torch_tensor_types):
+        return require_torch().sqrt(arr)
+    raise TypeError("Input must be a numpy array or torch tensor")

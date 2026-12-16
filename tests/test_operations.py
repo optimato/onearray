@@ -13,7 +13,14 @@ def test_math_helpers_preserve_numpy_backend_and_values():
     np.testing.assert_array_equal(oa.abs(source), np.array([1.0, 0.0, 1.0]))
 
 
-@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs])
+def test_sqrt_matches_numpy_and_preserves_backend():
+    source = np.array([0.0, 1.0, 4.0])
+    result = oa.sqrt(source)
+    assert isinstance(result, np.ndarray)
+    np.testing.assert_allclose(result, [0.0, 1.0, 2.0])
+
+
+@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):
         operation([1, 2])
