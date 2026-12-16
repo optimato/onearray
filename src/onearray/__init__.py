@@ -38,6 +38,7 @@ predictable shape and dtype behavior, independent of the underlying backend.
 from .shape import dim, len  # noqa: F401
 
 from .convert import array, asarray, add_axis, to_list, zeros_like
+from .manipulation import permute_dims
 
 from .math import sum, exp, abs
 
@@ -49,6 +50,7 @@ __all__ = (
         # it can still be accessed via from onearray.shape import len
     ]
     + ["array", "asarray", "add_axis", "to_list", "zeros_like"]
+    + ["permute_dims"]
     + ["sum", "exp", "abs"]
     + ["fft", "ifft", "fftfreq", "fftshift", "ifftshift"]
 )
