@@ -110,7 +110,7 @@ The package root exports the following functions as public API:
 
 - Shape: `dim`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
-- Mathematics: `sum`, `exp`, and `abs`.
+- Mathematics: `sum`, `exp`, `abs`, and `sqrt`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
 
 The public submodule APIs are the names listed in `__all__` by
@@ -160,6 +160,13 @@ containers. Every public predicate's documentation must state its empty-input
 behavior explicitly.
 
 ## Shape contracts
+
+### `sqrt(array)`
+
+Preserves backend and shape. Negative real inputs produce NaN; complex inputs
+use the principal square root; empty inputs remain empty. NumPy promotes integer
+and boolean arrays according to `numpy.sqrt`. PyTorch accepts floating and complex tensors
+and rejects integer and boolean tensors. PyTorch gradients follow `torch.sqrt`.
 
 ### `infer_shape(value)`
 

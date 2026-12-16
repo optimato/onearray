@@ -31,6 +31,14 @@ def test_math_and_fourier_helpers_preserve_torch_backend():
     assert torch.allclose(oa.exp(source), torch.exp(source))
     assert torch.equal(oa.sqrt(source), torch.sqrt(source))
 
+    differentiable = torch.tensor([4.0], requires_grad=True)
+    oa.sqrt(differentiable).backward()
+    assert torch.allclose(differentiable.grad, torch.tensor([0.25]))
+    assert torch.isnan(oa.sqrt(torch.tensor([-1.0]))).all()
+    assert oa.sqrt(torch.tensor([], dtype=torch.float32)).numel() == 0
+    with pytest.raises(RuntimeError):
+        oa.sqrt(torch.tensor([4], dtype=torch.int64))
+
     transformed = oa.fft(source)
     assert isinstance(transformed, torch.Tensor)
     assert torch.allclose(oa.ifft(transformed).real, source)

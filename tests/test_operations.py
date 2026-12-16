@@ -20,6 +20,15 @@ def test_sqrt_matches_numpy_and_preserves_backend():
     np.testing.assert_allclose(result, [0.0, 1.0, 2.0])
 
 
+def test_sqrt_covers_negative_complex_integer_boolean_and_empty_numpy_inputs():
+    with np.errstate(invalid="ignore"):
+        assert np.isnan(oa.sqrt(np.array([-1.0]))[0])
+    np.testing.assert_allclose(oa.sqrt(np.array([-1 + 0j])), np.array([1j]))
+    assert oa.sqrt(np.array([4], dtype=np.int16)).dtype.kind == "f"
+    assert oa.sqrt(np.array([], dtype=float)).shape == (0,)
+    np.testing.assert_array_equal(oa.sqrt(np.array([True, False])), [1.0, 0.0])
+
+
 @pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):

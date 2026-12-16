@@ -103,7 +103,18 @@ def abs(arr):
 
 
 def sqrt(arr):
-    """Return the elementwise square root, preserving the input backend."""
+    """Return the elementwise principal square root of an array.
+
+    ``arr`` must be a NumPy array or PyTorch tensor. The result has the same
+    backend, device, and shape. Negative real values produce NaN rather than a
+    complex result; complex inputs use the principal square root. Empty arrays
+    are supported.
+
+    NumPy applies ``numpy.sqrt`` promotion to integer and boolean arrays.
+    PyTorch accepts floating and complex tensors but rejects integer and boolean
+    tensors; its result remains connected to autograd. Non-array inputs raise
+    ``TypeError`` and unsupported dtypes raise the selected backend's error.
+    """
     if isinstance(arr, numpy_array_types):
         return require_numpy().sqrt(arr)
     if isinstance(arr, torch_tensor_types):
