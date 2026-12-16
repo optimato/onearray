@@ -1,6 +1,11 @@
 from numbers import Integral
 
-from ._backend import numpy_array_types, require_numpy, require_torch, torch_tensor_types
+from ._backend import (
+    numpy_array_types,
+    require_numpy,
+    require_torch,
+    torch_tensor_types,
+)
 from .errors import ArrayError
 from .validation import is_valid_array_mode
 
