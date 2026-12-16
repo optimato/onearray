@@ -29,7 +29,9 @@ def test_math_and_fourier_helpers_preserve_torch_backend():
     assert oa.sum(source).item() == 10.0
     assert torch.equal(oa.abs(-source), source)
     assert torch.allclose(oa.exp(source), torch.exp(source))
-    assert torch.equal(oa.clip(source, min=2, max=3), torch.tensor([2.0, 2.0, 3.0, 3.0]))
+    assert torch.equal(
+        oa.clip(source, min=2, max=3), torch.tensor([2.0, 2.0, 3.0, 3.0])
+    )
 
     transformed = oa.fft(source)
     assert isinstance(transformed, torch.Tensor)
