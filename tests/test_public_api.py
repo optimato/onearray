@@ -9,6 +9,7 @@ def test_package_root_exports_supported_primary_api():
         "add_axis",
         "to_list",
         "zeros_like",
+        "eye",
         "sum",
         "exp",
         "abs",
