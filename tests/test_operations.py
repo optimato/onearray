@@ -13,6 +13,18 @@ def test_math_helpers_preserve_numpy_backend_and_values():
     np.testing.assert_array_equal(oa.abs(source), np.array([1.0, 0.0, 1.0]))
 
 
+def test_einsum_matches_numpy_matrix_multiplication():
+    left = np.arange(6.0).reshape(2, 3)
+    right = np.arange(12.0).reshape(3, 4)
+    np.testing.assert_allclose(oa.einsum("ij,jk->ik", left, right), left @ right)
+
+
+def test_einsum_rejects_mixed_backends():
+    torch = pytest.importorskip("torch")
+    with pytest.raises(TypeError, match="same backend"):
+        oa.einsum("i,i->", np.ones(2), torch.ones(2))
+
+
 @pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):

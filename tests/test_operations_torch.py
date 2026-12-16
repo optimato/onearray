@@ -30,6 +30,11 @@ def test_math_and_fourier_helpers_preserve_torch_backend():
     assert torch.equal(oa.abs(-source), source)
     assert torch.allclose(oa.exp(source), torch.exp(source))
 
+    matrix = source.reshape(2, 2).requires_grad_()
+    contraction = oa.einsum("ij,ij->", matrix, matrix)
+    contraction.backward()
+    assert torch.equal(matrix.grad, 2 * matrix)
+
     transformed = oa.fft(source)
     assert isinstance(transformed, torch.Tensor)
     assert torch.allclose(oa.ifft(transformed).real, source)
