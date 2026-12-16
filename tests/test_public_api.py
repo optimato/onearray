@@ -4,6 +4,7 @@ import onearray as oa
 def test_package_root_exports_supported_primary_api():
     expected = {
         "dim",
+        "linalg",
         "array",
         "asarray",
         "add_axis",
@@ -36,10 +37,11 @@ def test_validation_and_shape_helpers_remain_submodule_apis():
 
 
 def test_public_submodule_exports_are_explicit():
-    from onearray import shape, types, validation
+    from onearray import linalg, shape, types, validation
 
     assert set(shape.__all__) == {"dim", "infer_shape", "len"}
     assert set(types.__all__) == {"NumberLike", "Array", "ArrayLike", "ArrayMode"}
+    assert set(linalg.__all__) == {"solve"}
     assert set(validation.__all__) == {
         "is_numberlike",
         "is_array",
