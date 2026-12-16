@@ -115,6 +115,9 @@ def einsum(subscripts, *operands):
         if len(devices) != 1:
             raise ValueError("All operands must be on the same device")
         return require_torch().einsum(subscripts, *operands)
-    if all(isinstance(value, numpy_array_types + torch_tensor_types) for value in operands):
+    if all(
+        isinstance(value, numpy_array_types + torch_tensor_types)
+        for value in operands
+    ):
         raise TypeError("All operands must use the same backend")
     raise TypeError("Operands must be numpy arrays or torch tensors")
