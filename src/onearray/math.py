@@ -103,11 +103,29 @@ def abs(arr):
 
 
 def einsum(subscripts, *operands):
-    """Evaluate Einstein summation notation without changing array backends."""
+    """Evaluate an Einstein summation expression on one array backend.
+
+    ``subscripts`` uses NumPy-style letter labels, commas between operands, an
+    optional ``->`` output, and ``...`` for broadcast dimensions. Reductions,
+    diagonals from repeated labels, transpositions, outer products, and batched
+    contractions are supported. Every operand must be a NumPy array or every
+    operand a PyTorch tensor; tensors must also share a device. The result stays
+    on that backend and device, and PyTorch autograd remains connected.
+
+    At least one operand is required. Mixed backends, mixed tensor devices, and
+    non-array operands raise ``TypeError`` or ``ValueError``. Explicit output
+    notation may not discard dimensions represented by an ellipsis because
+    NumPy and PyTorch disagree on that non-portable extension. Other malformed
+    expressions and incompatible shapes raise the selected backend's error.
+    """
     if not isinstance(subscripts, str):
         raise TypeError("subscripts must be a string")
     if not operands:
         raise ValueError("einsum requires at least one operand")
+    if "->" in subscripts:
+        inputs, output = subscripts.split("->", 1)
+        if "..." in inputs and "..." not in output:
+            raise ValueError("einsum may not reduce dimensions represented by ellipsis")
     if all(isinstance(value, numpy_array_types) for value in operands):
         return require_numpy().einsum(subscripts, *operands)
     if all(isinstance(value, torch_tensor_types) for value in operands):

@@ -110,7 +110,7 @@ The package root exports the following functions as public API:
 
 - Shape: `dim`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
-- Mathematics: `sum`, `exp`, and `abs`.
+- Mathematics: `sum`, `exp`, `abs`, and `einsum`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
 
 The public submodule APIs are the names listed in `__all__` by
@@ -160,6 +160,13 @@ containers. Every public predicate's documentation must state its empty-input
 behavior explicitly.
 
 ## Shape contracts
+
+### `einsum(subscripts, *operands)`
+
+All operands must use one backend and, for PyTorch, one device. The result
+preserves that backend and supports reductions, repeated indices, ellipses, and
+batched contractions. Explicit output notation must retain an input ellipsis;
+discarding ellipsis dimensions is rejected because backend semantics differ.
 
 ### `infer_shape(value)`
 
