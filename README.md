@@ -64,6 +64,7 @@ values = oa.to_list(y)
 - NumPy and PyTorch support, including CUDA tensors where PyTorch supports the operation
 - Explicit array creation and conversion with `array` and `asarray`
 - Backend-preserving math helpers: `sum`, `exp`, and `abs`
+- Cross-backend value comparison with `array_equal`
 - Fourier helpers: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`
 - Shape, axis, list-conversion, and zero-allocation helpers
 - Validation for arrays, scalars, and rectangular nested sequences

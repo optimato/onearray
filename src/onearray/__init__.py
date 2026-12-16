@@ -36,7 +36,7 @@ predictable shape and dtype behavior, independent of the underlying backend.
 """
 
 from .shape import dim, len  # noqa: F401
-from .checks import array_equal
+from .comparison import array_equal
 
 from .convert import array, asarray, add_axis, to_list, zeros_like
 
