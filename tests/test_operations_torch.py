@@ -33,6 +33,10 @@ def test_math_and_fourier_helpers_preserve_torch_backend():
         oa.clip(source, min=2, max=3), torch.tensor([2.0, 2.0, 3.0, 3.0])
     )
 
+    differentiable = torch.tensor([-1.0, 0.5, 2.0], requires_grad=True)
+    oa.clip(differentiable, min=0.0, max=1.0).sum().backward()
+    assert torch.equal(differentiable.grad, torch.tensor([0.0, 1.0, 0.0]))
+
     transformed = oa.fft(source)
     assert isinstance(transformed, torch.Tensor)
     assert torch.allclose(oa.ifft(transformed).real, source)

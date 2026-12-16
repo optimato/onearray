@@ -110,7 +110,7 @@ The package root exports the following functions as public API:
 
 - Shape: `dim`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
-- Mathematics: `sum`, `exp`, and `abs`.
+- Mathematics: `sum`, `exp`, `abs`, and `clip`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
 
 The public submodule APIs are the names listed in `__all__` by
@@ -160,6 +160,14 @@ containers. Every public predicate's documentation must state its empty-input
 behavior explicitly.
 
 ## Shape contracts
+
+### `clip(array, min=None, max=None)`
+
+Requires at least one numeric scalar bound and preserves the input backend and
+dtype according to its backend's scalar-promotion rules. Array bounds are
+rejected. NaNs propagate, reversed bounds produce the upper bound, and the
+result does not share storage with the input. PyTorch autograd follows
+`torch.clamp`, including zero gradients outside and at clipping boundaries.
 
 ### `infer_shape(value)`
 

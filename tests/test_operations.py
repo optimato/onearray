@@ -25,6 +25,22 @@ def test_clip_requires_a_bound():
         oa.clip(np.array([1]))
 
 
+def test_clip_rejects_array_bounds_and_preserves_input_dtype_nan_and_storage():
+    source = np.array([1, 2, 3], dtype=np.int16)
+    result = oa.clip(source, min=2)
+    assert result.dtype == source.dtype
+    assert not np.shares_memory(result, source)
+    assert np.isnan(oa.clip(np.array([np.nan]), min=0)[0])
+    with pytest.raises(TypeError, match="scalar"):
+        oa.clip(source, min=np.array([0]))
+
+
+def test_clip_reversed_bounds_match_backend_contract():
+    np.testing.assert_array_equal(
+        oa.clip(np.array([-1, 1, 3]), min=2, max=0), [0, 0, 0]
+    )
+
+
 @pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):
