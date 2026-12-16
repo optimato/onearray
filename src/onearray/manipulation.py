@@ -1,4 +1,9 @@
-from ._backend import numpy_array_types, require_numpy, require_torch, torch_tensor_types
+from ._backend import (
+    numpy_array_types,
+    require_numpy,
+    require_torch,
+    torch_tensor_types,
+)
 
 __all__ = ["permute_dims"]
 
