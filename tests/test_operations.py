@@ -13,6 +13,18 @@ def test_math_helpers_preserve_numpy_backend_and_values():
     np.testing.assert_array_equal(oa.abs(source), np.array([1.0, 0.0, 1.0]))
 
 
+def test_clip_supports_one_and_two_sided_numpy_bounds():
+    source = np.array([-1.0, 0.5, 2.0])
+    np.testing.assert_array_equal(oa.clip(source, min=0), [0.0, 0.5, 2.0])
+    np.testing.assert_array_equal(oa.clip(source, max=1), [-1.0, 0.5, 1.0])
+    np.testing.assert_array_equal(oa.clip(source, min=0, max=1), [0.0, 0.5, 1.0])
+
+
+def test_clip_requires_a_bound():
+    with pytest.raises(ValueError, match="At least one"):
+        oa.clip(np.array([1]))
+
+
 @pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):

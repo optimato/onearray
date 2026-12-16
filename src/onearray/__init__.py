@@ -39,7 +39,7 @@ from .shape import dim, len  # noqa: F401
 
 from .convert import array, asarray, add_axis, to_list, zeros_like
 
-from .math import sum, exp, abs
+from .math import sum, exp, abs, clip
 
 from .fourier import fft, ifft, fftfreq, fftshift, ifftshift
 
@@ -49,6 +49,6 @@ __all__ = (
         # it can still be accessed via from onearray.shape import len
     ]
     + ["array", "asarray", "add_axis", "to_list", "zeros_like"]
-    + ["sum", "exp", "abs"]
+    + ["sum", "exp", "abs", "clip"]
     + ["fft", "ifft", "fftfreq", "fftshift", "ifftshift"]
 )

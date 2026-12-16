@@ -5,7 +5,7 @@ from ._backend import (
     torch_tensor_types,
 )
 
-__all__ = ["sum", "exp", "abs"]
+__all__ = ["sum", "exp", "abs", "clip"]
 
 
 def sum(arr, axis=None, keepdims=False):
@@ -100,3 +100,14 @@ def abs(arr):
         return torch.abs(arr)
     else:
         raise TypeError("Input must be a numpy array or torch tensor")
+
+
+def clip(arr, min=None, max=None):
+    """Clip values to optional lower and upper scalar bounds."""
+    if min is None and max is None:
+        raise ValueError("At least one of min or max must be provided")
+    if isinstance(arr, numpy_array_types):
+        return require_numpy().clip(arr, min, max)
+    if isinstance(arr, torch_tensor_types):
+        return require_torch().clamp(arr, min=min, max=max)
+    raise TypeError("Input must be a numpy array or torch tensor")
