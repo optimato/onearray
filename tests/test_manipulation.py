@@ -46,4 +46,5 @@ def test_transpose_preserves_torch_autograd():
     result = oa.transpose(source, (1, 0))
     result.sum().backward()
     assert result.shape == (3, 2)
+    assert torch.equal(oa.transpose(source), source.permute(1, 0))
     assert source.grad_fn is not None
