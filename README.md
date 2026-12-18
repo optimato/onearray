@@ -63,6 +63,7 @@ values = oa.to_list(y)
 
 - NumPy and PyTorch support, including CUDA tensors where PyTorch supports the operation
 - Explicit array creation and conversion with `array` and `asarray`
+- Identity-matrix creation with `eye`, including reference dtype/device inference
 - Backend-preserving math helpers: `sum`, `exp`, and `abs`
 - Fourier helpers: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`
 - Shape, axis, list-conversion, and zero-allocation helpers

@@ -110,6 +110,7 @@ The package root exports the following functions as public API:
 
 - Shape: `dim`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
+- Creation: `eye`.
 - Mathematics: `sum`, `exp`, and `abs`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
 
@@ -180,6 +181,15 @@ for scalars and invalid values. It is deliberately not exported from the package
 root because it conflicts with Python's built-in `len`.
 
 ## Conversion contracts
+
+### `eye(n, mode=None, dtype=None, like=None)`
+
+Creates an `(n, n)` identity, including `(0, 0)`. `n` must be a non-negative
+integer. Without `mode` or `like`, NumPy is used. NumPy defaults to `float64`;
+Torch modes use `torch.get_default_dtype()`. `dtype` must be valid for the
+selected backend and overrides a reference dtype. `like` infers the exact
+backend, dtype, and device (including a CUDA index); it is mutually exclusive
+with `mode`. Unavailable CUDA raises `RuntimeError` before allocation.
 
 The conversion guarantees in this section cover dense NumPy arrays and dense
 strided PyTorch tensors. Specialized PyTorch layouts and views that cannot be

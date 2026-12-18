@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added `eye` with NumPy, Torch CPU/CUDA, dtype override, and exact reference
+  device inference.
+
 ## [0.1.0-alpha.1] - 2026-10-07
 
 This is the first public alpha release of OneArray. Its API is intentionally
