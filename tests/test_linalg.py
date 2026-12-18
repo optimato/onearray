@@ -25,7 +25,10 @@ def test_solve_supports_multiple_columns_and_batch_broadcasting():
     )
 
     vector = oa.linalg.solve(batched_a, np.array([9.0, 8.0]))
-    np.testing.assert_allclose(np.einsum("bij,bj->bi", batched_a, vector), [9.0, 8.0])
+    np.testing.assert_allclose(
+        np.einsum("bij,bj->bi", batched_a, vector),
+        np.broadcast_to([9.0, 8.0], (3, 2)),
+    )
 
 
 def test_solve_defines_ambiguous_rhs_as_batched_vectors():
