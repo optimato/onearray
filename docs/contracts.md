@@ -164,13 +164,13 @@ behavior explicitly.
 
 ### `linalg.solve(a, b)`
 
-`a` has shape `(..., M, M)`. A `b` with one fewer dimension is interpreted as
-batched vectors `(..., M)`, including when a batch extent equals `M`; matrix
-right-hand sides use `(..., M, K)` and should retain an explicit batch dimension
-in that ambiguous case. Batch dimensions broadcast. Inputs must share a backend
-and PyTorch device. NumPy follows its floating/complex promotion rules; PyTorch
-requires compatible floating or complex dtypes. Singular systems and
-incompatible shapes raise backend linear-algebra/value errors.
+`a` has shape `(..., M, M)`. Following `numpy.linalg.solve`, a one-dimensional
+`b` is a vector of length `M`; every higher-dimensional `b` contains matrices
+with shape `(..., M, K)`. Batched vectors therefore use one-column matrices.
+Batch dimensions broadcast. Inputs must share a backend and PyTorch device.
+NumPy follows its floating/complex promotion rules; PyTorch requires compatible
+floating or complex dtypes. Singular systems and incompatible shapes raise
+backend linear-algebra/value errors.
 
 ### `infer_shape(value)`
 

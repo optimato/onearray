@@ -4,15 +4,10 @@ import pytest
 import onearray as oa
 
 
-def test_solve_matches_numpy_for_vector_and_batched_rhs():
+def test_solve_matches_numpy_for_vector_rhs():
     a = np.array([[3.0, 1.0], [1.0, 2.0]])
     b = np.array([9.0, 8.0])
     np.testing.assert_allclose(a @ oa.linalg.solve(a, b), b)
-
-    batched_a = np.stack([a, a])
-    batched_b = np.stack([b, b])
-    result = oa.linalg.solve(batched_a, batched_b)
-    np.testing.assert_allclose(np.einsum("bij,bj->bi", batched_a, result), batched_b)
 
 
 def test_solve_supports_multiple_columns_and_batch_broadcasting():
@@ -31,9 +26,17 @@ def test_solve_supports_multiple_columns_and_batch_broadcasting():
     )
 
 
-def test_solve_defines_ambiguous_rhs_as_batched_vectors():
+def test_solve_treats_two_dimensional_rhs_as_a_matrix_like_numpy():
     a = np.broadcast_to(np.eye(2), (2, 2, 2))
     b = np.array([[1.0, 2.0], [3.0, 4.0]])
+    result = oa.linalg.solve(a, b)
+    assert result.shape == (2, 2, 2)
+    np.testing.assert_array_equal(result, np.broadcast_to(b, result.shape))
+
+
+def test_solve_represents_batched_vectors_as_one_column_matrices():
+    a = np.broadcast_to(np.eye(2), (3, 2, 2))
+    b = np.arange(6.0).reshape(3, 2, 1)
     np.testing.assert_array_equal(oa.linalg.solve(a, b), b)
 
 
