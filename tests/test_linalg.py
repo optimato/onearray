@@ -66,6 +66,15 @@ def test_solve_preserves_torch_autograd():
     assert a.grad is not None
 
 
+def test_solve_uses_numpy_matrix_rhs_semantics_with_torch():
+    torch = pytest.importorskip("torch")
+    a = torch.eye(2).expand(2, 2, 2)
+    b = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+    result = oa.linalg.solve(a, b)
+    assert result.shape == (2, 2, 2)
+    assert torch.equal(result, b.expand_as(result))
+
+
 def test_solve_rejects_torch_device_mismatch_when_cuda_is_available():
     torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
