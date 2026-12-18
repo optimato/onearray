@@ -12,8 +12,20 @@ def test_permute_dims_matches_numpy():
 
 
 def test_permute_dims_rejects_invalid_permutations():
-    with pytest.raises(ValueError):
-        oa.permute_dims(np.zeros((2, 3)), (0, 0))
+    source = np.zeros((2, 3))
+    for axes in ((0, 0), (0,), (0, 2), (0, -3)):
+        with pytest.raises(ValueError):
+            oa.permute_dims(source, axes)
+
+
+def test_permute_dims_supports_negative_inverse_singleton_and_empty_axes():
+    source = np.empty((2, 1, 0))
+    permuted = oa.permute_dims(source, (-1, 0, 1))
+    restored = oa.permute_dims(permuted, (1, 2, 0))
+    assert permuted.shape == (0, 2, 1)
+    assert restored.shape == source.shape
+    assert np.shares_memory(source, permuted)
+    assert not permuted.flags.c_contiguous
 
 
 def test_permute_dims_preserves_torch_autograd():

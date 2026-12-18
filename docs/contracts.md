@@ -108,7 +108,7 @@ number of entries in that tuple.
 
 The package root exports the following functions as public API:
 
-- Shape: `dim`.
+- Shape: `dim` and `permute_dims`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
 - Mathematics: `sum`, `exp`, and `abs`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
@@ -160,6 +160,13 @@ containers. Every public predicate's documentation must state its empty-input
 behavior explicitly.
 
 ## Shape contracts
+
+### `permute_dims(array, axes)`
+
+`axes` must name every dimension exactly once; negative axes are normalized.
+Missing, duplicate, non-integer, and out-of-range axes raise `ValueError`.
+The result preserves backend and is a view where supported, so it may be
+non-contiguous and may share storage with the input.
 
 ### `infer_shape(value)`
 
