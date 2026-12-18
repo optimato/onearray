@@ -109,6 +109,7 @@ number of entries in that tuple.
 The package root exports the following functions as public API:
 
 - Shape: `dim`.
+- Comparison: `array_equal`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
 - Mathematics: `sum`, `exp`, and `abs`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
@@ -122,6 +123,16 @@ The deprecated `onearray.checks` compatibility module is not public API and is
 not included in the API reference. Supported OneArray code must use the
 validation API directly. See [Versioning and public API](versioning.md) for the
 complete compatibility policy.
+
+### `array_equal(left, right, equal_nan=False)`
+
+Accepts numeric or boolean array-like values and returns a Python `bool`.
+Equality requires identical shapes and element values, but not identical dtypes
+within a backend. NaNs compare unequal unless `equal_nan` is true, matching
+`numpy.array_equal`. PyTorch inputs must both be tensors on the same device and
+are compared there without an implicit transfer. Mixed NumPy/PyTorch inputs
+raise `TypeError`; tensors on different devices raise `ValueError`. Unsupported,
+ragged, or non-numeric inputs raise `TypeError`.
 
 ## Validation contracts
 
