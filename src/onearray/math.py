@@ -111,8 +111,8 @@ def sqrt(arr):
     are supported.
 
     NumPy applies ``numpy.sqrt`` promotion to integer and boolean arrays.
-    PyTorch accepts floating and complex tensors but rejects integer and boolean
-    tensors; its result remains connected to autograd. Non-array inputs raise
+    PyTorch promotes integer and boolean tensors to its default floating dtype;
+    floating and complex results remain connected to autograd. Non-array inputs raise
     ``TypeError`` and unsupported dtypes raise the selected backend's error.
     """
     if isinstance(arr, numpy_array_types):

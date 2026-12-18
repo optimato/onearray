@@ -165,8 +165,9 @@ behavior explicitly.
 
 Preserves backend and shape. Negative real inputs produce NaN; complex inputs
 use the principal square root; empty inputs remain empty. NumPy promotes integer
-and boolean arrays according to `numpy.sqrt`. PyTorch accepts floating and complex tensors
-and rejects integer and boolean tensors. PyTorch gradients follow `torch.sqrt`.
+and boolean arrays according to `numpy.sqrt`. PyTorch promotes integer and
+boolean tensors to its default floating dtype. PyTorch gradients follow
+`torch.sqrt`.
 
 ### `infer_shape(value)`
 
