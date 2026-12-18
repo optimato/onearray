@@ -13,6 +13,37 @@ def test_math_helpers_preserve_numpy_backend_and_values():
     np.testing.assert_array_equal(oa.abs(source), np.array([1.0, 0.0, 1.0]))
 
 
+def test_einsum_matches_numpy_matrix_multiplication():
+    left = np.arange(6.0).reshape(2, 3)
+    right = np.arange(12.0).reshape(3, 4)
+    np.testing.assert_allclose(oa.einsum("ij,jk->ik", left, right), left @ right)
+
+
+def test_einsum_rejects_mixed_backends():
+    torch = pytest.importorskip("torch")
+    with pytest.raises(TypeError, match="same backend"):
+        oa.einsum("i,i->", np.ones(2), torch.ones(2))
+
+
+def test_einsum_covers_reduction_diagonal_ellipsis_and_batches():
+    vector = np.arange(3.0)
+    matrix = np.arange(9.0).reshape(3, 3)
+    batch = np.arange(24.0).reshape(2, 3, 4)
+    assert oa.einsum("i->", vector) == vector.sum()
+    np.testing.assert_array_equal(oa.einsum("ii->i", matrix), np.diag(matrix))
+    np.testing.assert_array_equal(
+        oa.einsum("...ij->...ji", batch), batch.swapaxes(-1, -2)
+    )
+    np.testing.assert_allclose(
+        oa.einsum("...i,...i->...", batch, batch), (batch * batch).sum(-1)
+    )
+
+
+def test_einsum_rejects_backend_divergent_ellipsis_reduction():
+    with pytest.raises(ValueError, match="ellipsis"):
+        oa.einsum("...i->i", np.ones((2, 3)))
+
+
 @pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):
