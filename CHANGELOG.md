@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added backend-independent `permute_dims` with consistent axis validation.
+- Added backend-independent `transpose` with NumPy-compatible axis semantics.
 
 ## [0.1.0-alpha.1] - 2026-10-07
 

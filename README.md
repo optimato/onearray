@@ -66,7 +66,7 @@ values = oa.to_list(y)
 - Backend-preserving math helpers: `sum`, `exp`, and `abs`
 - Fourier helpers: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`
 - Shape, axis, list-conversion, and zero-allocation helpers
-- Backend-preserving axis permutation with `permute_dims`
+- Backend-preserving axis permutation with `transpose`
 - Validation for arrays, scalars, and rectangular nested sequences
 
 ## Documentation

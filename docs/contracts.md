@@ -108,7 +108,7 @@ number of entries in that tuple.
 
 The package root exports the following functions as public API:
 
-- Shape: `dim` and `permute_dims`.
+- Shape: `dim` and `transpose`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
 - Mathematics: `sum`, `exp`, and `abs`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
@@ -161,12 +161,13 @@ behavior explicitly.
 
 ## Shape contracts
 
-### `permute_dims(array, axes)`
+### `transpose(array, axes=None)`
 
-`axes` must name every dimension exactly once; negative axes are normalized.
-Missing, duplicate, non-integer, and out-of-range axes raise `ValueError`.
-The result preserves backend and is a view where supported, so it may be
-non-contiguous and may share storage with the input.
+Follows `numpy.transpose`: omitting `axes` reverses the dimensions; otherwise,
+every dimension must appear exactly once. Negative axes are normalized. Missing,
+duplicate, and out-of-range axes raise `ValueError`; non-integer axes raise
+`TypeError`. The result preserves backend and is a view where supported, so it
+may be non-contiguous and may share storage with the input.
 
 ### `infer_shape(value)`
 
