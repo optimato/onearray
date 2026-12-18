@@ -5,7 +5,7 @@ from ._backend import (
     torch_tensor_types,
 )
 
-__all__ = ["sum", "exp", "abs"]
+__all__ = ["sum", "exp", "abs", "clip"]
 
 
 def sum(arr, axis=None, keepdims=False):
@@ -100,3 +100,31 @@ def abs(arr):
         return torch.abs(arr)
     else:
         raise TypeError("Input must be a numpy array or torch tensor")
+
+
+def clip(arr, min=None, max=None):
+    """Limit every array element to optional scalar bounds.
+
+    ``arr`` must be a NumPy array or PyTorch tensor. ``min`` and ``max`` are
+    numeric scalars or ``None``; at least one must be supplied. Values below the
+    lower bound become ``min`` and values above the upper bound become ``max``.
+    When ``min > max``, every finite value becomes ``max``. NaNs are preserved.
+
+    The returned array uses the input backend, device, shape, and backend scalar
+    promotion rules without sharing storage with the input. PyTorch autograd is
+    preserved according to ``torch.clamp``. Array bounds and non-array inputs
+    raise ``TypeError``; missing bounds raise ``ValueError``.
+    """
+    if min is None and max is None:
+        raise ValueError("At least one of min or max must be provided")
+    from .validation import is_numberlike
+
+    if min is not None and not is_numberlike(min):
+        raise TypeError("min must be a numeric scalar or None")
+    if max is not None and not is_numberlike(max):
+        raise TypeError("max must be a numeric scalar or None")
+    if isinstance(arr, numpy_array_types):
+        return require_numpy().clip(arr, min, max)
+    if isinstance(arr, torch_tensor_types):
+        return require_torch().clamp(arr, min=min, max=max)
+    raise TypeError("Input must be a numpy array or torch tensor")

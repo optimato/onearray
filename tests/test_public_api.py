@@ -12,6 +12,7 @@ def test_package_root_exports_supported_primary_api():
         "sum",
         "exp",
         "abs",
+        "clip",
         "fft",
         "ifft",
         "fftfreq",
