@@ -31,8 +31,12 @@ def test_einsum_covers_reduction_diagonal_ellipsis_and_batches():
     batch = np.arange(24.0).reshape(2, 3, 4)
     assert oa.einsum("i->", vector) == vector.sum()
     np.testing.assert_array_equal(oa.einsum("ii->i", matrix), np.diag(matrix))
-    np.testing.assert_array_equal(oa.einsum("...ij->...ji", batch), batch.swapaxes(-1, -2))
-    np.testing.assert_allclose(oa.einsum("...i,...i->...", batch, batch), (batch * batch).sum(-1))
+    np.testing.assert_array_equal(
+        oa.einsum("...ij->...ji", batch), batch.swapaxes(-1, -2)
+    )
+    np.testing.assert_allclose(
+        oa.einsum("...i,...i->...", batch, batch), (batch * batch).sum(-1)
+    )
 
 
 def test_einsum_rejects_backend_divergent_ellipsis_reduction():
