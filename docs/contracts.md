@@ -128,10 +128,11 @@ complete compatibility policy.
 
 Accepts numeric or boolean array-like values and returns a Python `bool`.
 Equality requires identical shapes and element values, but not identical dtypes
-or backends. NaNs compare unequal unless `equal_nan` is true, matching
-`numpy.array_equal`. Tensor inputs may be transferred to CPU for cross-backend
-or cross-device comparison and are detached from autograd. Unsupported, ragged,
-or non-numeric inputs raise `TypeError`.
+within a backend. NaNs compare unequal unless `equal_nan` is true, matching
+`numpy.array_equal`. PyTorch inputs must both be tensors on the same device and
+are compared there without an implicit transfer. Mixed NumPy/PyTorch inputs
+raise `TypeError`; tensors on different devices raise `ValueError`. Unsupported,
+ragged, or non-numeric inputs raise `TypeError`.
 
 ## Validation contracts
 
