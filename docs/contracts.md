@@ -112,6 +112,7 @@ The package root exports the following functions as public API:
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
 - Mathematics: `sum`, `exp`, and `abs`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
+- Linear algebra: the `linalg` submodule and `linalg.solve`.
 
 The public submodule APIs are the names listed in `__all__` by
 `onearray.validation`, `onearray.shape`, and `onearray.types`. They are not
@@ -160,6 +161,16 @@ containers. Every public predicate's documentation must state its empty-input
 behavior explicitly.
 
 ## Shape contracts
+
+### `linalg.solve(a, b)`
+
+`a` has shape `(..., M, M)`. A `b` with one fewer dimension is interpreted as
+batched vectors `(..., M)`, including when a batch extent equals `M`; matrix
+right-hand sides use `(..., M, K)` and should retain an explicit batch dimension
+in that ambiguous case. Batch dimensions broadcast. Inputs must share a backend
+and PyTorch device. NumPy follows its floating/complex promotion rules; PyTorch
+requires compatible floating or complex dtypes. Singular systems and
+incompatible shapes raise backend linear-algebra/value errors.
 
 ### `infer_shape(value)`
 

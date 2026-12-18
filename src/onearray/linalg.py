@@ -9,7 +9,22 @@ __all__ = ["solve"]
 
 
 def solve(a, b):
-    """Solve a square linear system, preserving backend, device, and autograd."""
+    """Solve one or more square linear systems ``a @ x = b``.
+
+    ``a`` has shape ``(..., M, M)``. ``b`` may contain vectors with shape
+    ``(..., M)`` or matrices with shape ``(..., M, K)``; their batch dimensions
+    broadcast. A right-hand side with one fewer dimension than ``a`` is always
+    interpreted as batched vectors, even when a batch extent equals ``M``. Keep
+    an explicit batch dimension to express matrix columns in that ambiguous
+    case.
+
+    Both inputs must be NumPy arrays or both PyTorch tensors; tensors must share
+    a device. The result preserves backend, device, and PyTorch autograd. NumPy
+    uses its floating/complex promotion rules, while PyTorch requires compatible
+    floating or complex dtypes. Mixed backends and devices raise ``TypeError``
+    or ``ValueError``. Non-square, singular, incompatible, or unsupported-dtype
+    systems raise the selected backend's linear-algebra or value error.
+    """
     if isinstance(a, numpy_array_types) and isinstance(b, numpy_array_types):
         np = require_numpy()
         if a.ndim > 2 and b.ndim == a.ndim - 1:
