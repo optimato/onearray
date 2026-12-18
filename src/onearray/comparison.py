@@ -2,7 +2,12 @@
 
 from typing import Any
 
-from ._backend import numpy_array_types, require_numpy, require_torch, torch_tensor_types
+from ._backend import (
+    numpy_array_types,
+    require_numpy,
+    require_torch,
+    torch_tensor_types,
+)
 from .validation import is_array_like
 
 __all__ = ["array_equal"]
@@ -29,7 +34,9 @@ def array_equal(left: Any, right: Any) -> bool:
             if isinstance(value, torch_tensor_types):
                 return value.detach().cpu()
             if isinstance(value, numpy_array_types):
-                return torch.as_tensor(value.copy() if not value.flags.writeable else value)
+                return torch.as_tensor(
+                    value.copy() if not value.flags.writeable else value
+                )
             return torch.as_tensor(value)
 
         return bool(torch.equal(as_cpu_tensor(left), as_cpu_tensor(right)))
