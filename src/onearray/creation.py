@@ -13,7 +13,22 @@ __all__ = ["eye"]
 
 
 def eye(n, mode=None, dtype=None, like=None):
-    """Create an identity matrix for a selected backend or reference array."""
+    """Create an ``(n, n)`` identity matrix.
+
+    ``n`` is a non-negative integer, and zero creates an empty ``(0, 0)``
+    matrix. ``mode`` selects ``"numpy"``, ``"torch"`` (CPU), or
+    ``"torch_cuda"``; omitting it selects NumPy. Alternatively, ``like`` may be
+    a NumPy array or PyTorch tensor whose exact backend, dtype, and device
+    (including its CUDA index) are copied. ``mode`` and ``like`` are mutually
+    exclusive. ``dtype`` must be valid for the selected backend and overrides
+    only the inferred/default dtype.
+
+    NumPy defaults to ``float64``. Torch modes use the current
+    ``torch.get_default_dtype()``. The returned matrix owns new storage and does
+    not require gradients. Invalid dimensions or modes raise ``ValueError``;
+    invalid references or dtypes raise ``TypeError`` or the backend dtype error.
+    Requesting unavailable CUDA raises ``RuntimeError`` before allocation.
+    """
     if not isinstance(n, Integral) or isinstance(n, bool) or n < 0:
         raise ValueError("n must be a non-negative integer")
     if mode is not None and like is not None:
