@@ -65,6 +65,7 @@ values = oa.to_list(y)
 - Explicit array creation and conversion with `array` and `asarray`
 - Backend-preserving math helpers: `sum`, `exp`, and `abs`
 - Fourier helpers: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`
+- Batched vector and matrix system solving through `oa.linalg.solve`
 - Shape, axis, list-conversion, and zero-allocation helpers
 - Validation for arrays, scalars, and rectangular nested sequences
 
