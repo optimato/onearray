@@ -5,7 +5,7 @@ from ._backend import (
     torch_tensor_types,
 )
 
-__all__ = ["sum", "exp", "abs"]
+__all__ = ["sum", "exp", "abs", "sqrt"]
 
 
 def sum(arr, axis=None, keepdims=False):
@@ -100,3 +100,23 @@ def abs(arr):
         return torch.abs(arr)
     else:
         raise TypeError("Input must be a numpy array or torch tensor")
+
+
+def sqrt(arr):
+    """Return the elementwise principal square root of an array.
+
+    ``arr`` must be a NumPy array or PyTorch tensor. The result has the same
+    backend, device, and shape. Negative real values produce NaN rather than a
+    complex result; complex inputs use the principal square root. Empty arrays
+    are supported.
+
+    NumPy applies ``numpy.sqrt`` promotion to integer and boolean arrays.
+    PyTorch promotes integer and boolean tensors to its default floating dtype;
+    floating and complex results remain connected to autograd. Non-array inputs raise
+    ``TypeError`` and unsupported dtypes raise the selected backend's error.
+    """
+    if isinstance(arr, numpy_array_types):
+        return require_numpy().sqrt(arr)
+    if isinstance(arr, torch_tensor_types):
+        return require_torch().sqrt(arr)
+    raise TypeError("Input must be a numpy array or torch tensor")
