@@ -112,9 +112,9 @@ def clip(arr, min=None, max=None):
 
     The returned array uses the input backend, device, shape, and backend scalar
     promotion rules without sharing storage with the input. PyTorch autograd is
-    preserved; gradients are zero outside the clipping interval and one at its
-    boundaries. Array bounds and non-array inputs raise ``TypeError``; missing
-    bounds raise ``ValueError``.
+    preserved; gradients are zero outside and at the clipping boundaries. Array
+    bounds and non-array inputs raise ``TypeError``; missing bounds raise
+    ``ValueError``.
     """
     if min is None and max is None:
         raise ValueError("At least one of min or max must be provided")

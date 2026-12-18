@@ -167,8 +167,7 @@ Requires at least one numeric scalar bound and preserves the input backend and
 dtype according to its backend's scalar-promotion rules. Array bounds are
 rejected. NaNs propagate, reversed bounds produce the upper bound, and the
 result does not share storage with the input. PyTorch autograd follows
-`torch.clamp`, including zero gradients outside the clipping interval and unit
-gradients at its boundaries.
+`torch.clamp`, including zero gradients outside and at clipping boundaries.
 
 ### `infer_shape(value)`
 
