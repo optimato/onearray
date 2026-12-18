@@ -24,8 +24,11 @@ def test_permute_dims_supports_negative_inverse_singleton_and_empty_axes():
     restored = oa.permute_dims(permuted, (1, 2, 0))
     assert permuted.shape == (0, 2, 1)
     assert restored.shape == source.shape
-    assert np.shares_memory(source, permuted)
-    assert not permuted.flags.c_contiguous
+
+    nonempty = np.arange(24).reshape(2, 3, 4)
+    view = oa.permute_dims(nonempty, (2, 0, 1))
+    assert np.shares_memory(nonempty, view)
+    assert not view.flags.c_contiguous
 
 
 def test_permute_dims_preserves_torch_autograd():
