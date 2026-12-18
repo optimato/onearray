@@ -13,12 +13,13 @@ from .validation import is_array_like
 __all__ = ["array_equal"]
 
 
-def array_equal(left: Any, right: Any) -> bool:
+def array_equal(left: Any, right: Any, equal_nan: bool = False) -> bool:
     """Compare two numeric or boolean array-like values exactly.
 
     The values are equal when their shapes and every element match. Their
     numeric dtypes and array backends may differ; no tolerance is applied.
-    NaNs compare unequal, following ``numpy.array_equal`` and ``torch.equal``.
+    NaNs compare unequal unless ``equal_nan`` is true, following
+    ``numpy.array_equal``.
 
     Returns a Python ``bool``. PyTorch inputs are detached and copied to CPU as
     needed, so cross-backend and cross-device comparisons may transfer data and
@@ -39,6 +40,14 @@ def array_equal(left: Any, right: Any) -> bool:
                 )
             return torch.as_tensor(value)
 
-        return bool(torch.equal(as_cpu_tensor(left), as_cpu_tensor(right)))
+        left_tensor = as_cpu_tensor(left)
+        right_tensor = as_cpu_tensor(right)
+        if not equal_nan or left_tensor.shape != right_tensor.shape:
+            return bool(torch.equal(left_tensor, right_tensor))
+        equal = left_tensor == right_tensor
+        both_nan = torch.isnan(left_tensor) & torch.isnan(right_tensor)
+        return bool(torch.all(equal | both_nan))
     np = require_numpy()
-    return bool(np.array_equal(np.asarray(left), np.asarray(right)))
+    return bool(
+        np.array_equal(np.asarray(left), np.asarray(right), equal_nan=equal_nan)
+    )

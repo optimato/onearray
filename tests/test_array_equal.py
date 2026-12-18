@@ -29,6 +29,9 @@ def test_array_equal_supports_scalars_zero_dimensional_and_complex_values():
 
 def test_array_equal_treats_nan_as_unequal_and_rejects_non_numeric_inputs():
     assert not oa.array_equal(np.array([np.nan]), np.array([np.nan]))
+    assert oa.array_equal(
+        np.array([np.nan, 1.0]), np.array([np.nan, 1.0]), equal_nan=True
+    )
     with pytest.raises(TypeError):
         oa.array_equal(["one"], ["one"])
 
@@ -37,5 +40,8 @@ def test_array_equal_compares_numpy_and_torch_without_mutating_inputs():
     torch = pytest.importorskip("torch")
     tensor = torch.tensor([1.0, 2.0], requires_grad=True)
     assert oa.array_equal(np.array([1, 2]), tensor)
+    assert oa.array_equal(
+        np.array([np.nan]), torch.tensor([float("nan")]), equal_nan=True
+    )
     if torch.cuda.is_available():
         assert oa.array_equal(np.array([1, 2]), tensor.detach().cuda())

@@ -124,13 +124,14 @@ not included in the API reference. Supported OneArray code must use the
 validation API directly. See [Versioning and public API](versioning.md) for the
 complete compatibility policy.
 
-### `array_equal(left, right)`
+### `array_equal(left, right, equal_nan=False)`
 
 Accepts numeric or boolean array-like values and returns a Python `bool`.
 Equality requires identical shapes and element values, but not identical dtypes
-or backends. NaNs compare unequal. Tensor inputs may be transferred to CPU for
-cross-backend or cross-device comparison and are detached from autograd.
-Unsupported, ragged, or non-numeric inputs raise `TypeError`.
+or backends. NaNs compare unequal unless `equal_nan` is true, matching
+`numpy.array_equal`. Tensor inputs may be transferred to CPU for cross-backend
+or cross-device comparison and are detached from autograd. Unsupported, ragged,
+or non-numeric inputs raise `TypeError`.
 
 ## Validation contracts
 
