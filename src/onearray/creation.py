@@ -35,10 +35,12 @@ def eye(n, mode=None, dtype=None, like=None):
         raise ValueError("mode and like cannot be used together")
     if like is not None:
         if isinstance(like, numpy_array_types):
-            return require_numpy().eye(n, dtype=dtype or like.dtype)
+            dtype = like.dtype if dtype is None else dtype
+            return require_numpy().eye(n, dtype=dtype)
         if isinstance(like, torch_tensor_types):
             torch = require_torch()
-            return torch.eye(n, dtype=dtype or like.dtype, device=like.device)
+            dtype = like.dtype if dtype is None else dtype
+            return torch.eye(n, dtype=dtype, device=like.device)
         raise TypeError("like must be a numpy array or torch tensor")
 
     mode = "numpy" if mode is None else mode

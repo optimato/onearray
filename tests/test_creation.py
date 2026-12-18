@@ -31,6 +31,9 @@ def test_eye_rejects_invalid_numpy_dtype():
     with pytest.raises(TypeError):
         oa.eye(2, dtype="not-a-dtype")
 
+    with pytest.raises(TypeError):
+        oa.eye(2, dtype=False, like=np.zeros(1))
+
 
 def test_eye_rejects_mode_with_like():
     with pytest.raises(ValueError, match="mode and like"):
