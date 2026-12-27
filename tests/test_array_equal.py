@@ -4,9 +4,9 @@ import pytest
 import onearray as oa
 
 
-def test_array_equal_supports_numpy_arrays_and_sequences():
-    assert oa.array_equal(np.array([1, 2]), [1, 2])
-    assert not oa.array_equal(np.array([1, 2]), [1, 3])
+def test_array_equal_supports_numpy_arrays():
+    assert oa.array_equal(np.array([1, 2]), np.array([1, 2]))
+    assert not oa.array_equal(np.array([1, 2]), np.array([1, 3]))
     assert not oa.array_equal(np.ones((1, 2)), np.ones((2, 1)))
     assert oa.array_equal(np.array([], dtype=float), np.array([], dtype=int))
 
@@ -27,10 +27,19 @@ def test_array_equal_supports_torch_tensors():
     assert oa.array_equal(torch.tensor([1]), torch.tensor([1.0]), equal_nan=True)
 
 
-def test_array_equal_supports_scalars_zero_dimensional_and_complex_values():
-    assert oa.array_equal(2, np.array(2))
-    assert oa.array_equal(np.array(1 + 2j), 1 + 2j)
-    assert not oa.array_equal(np.array(1 + 2j), 1 + 3j)
+def test_array_equal_supports_zero_dimensional_and_complex_arrays():
+    assert oa.array_equal(np.array(2), np.array(2))
+    assert oa.array_equal(np.array(1 + 2j), np.array(1 + 2j))
+    assert not oa.array_equal(np.array(1 + 2j), np.array(1 + 3j))
+
+
+@pytest.mark.parametrize("value", [2, [1, 2], (1, 2)])
+def test_array_equal_rejects_array_like_values_without_converting(value):
+    array = np.array([1, 2])
+    with pytest.raises(TypeError, match="expects two .* arrays"):
+        oa.array_equal(array, value)
+    with pytest.raises(TypeError, match="expects two .* arrays"):
+        oa.array_equal(value, array)
 
 
 def test_array_equal_treats_nan_as_unequal_and_rejects_non_numeric_inputs():

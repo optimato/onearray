@@ -126,13 +126,13 @@ complete compatibility policy.
 
 ### `array_equal(left, right, equal_nan=False)`
 
-Accepts numeric or boolean array-like values and returns a Python `bool`.
+Accepts two numeric or boolean array containers and returns a Python `bool`.
 Equality requires identical shapes and element values, but not identical dtypes
 within a backend. NaNs compare unequal unless `equal_nan` is true, matching
-`numpy.array_equal`. PyTorch inputs must both be tensors on the same device and
-are compared there without an implicit transfer. Mixed NumPy/PyTorch inputs
-raise `TypeError`; tensors on different devices raise `ValueError`. Unsupported,
-ragged, or non-numeric inputs raise `TypeError`.
+`numpy.array_equal`. The function never converts its inputs or transfers them
+between devices: callers must use a conversion utility explicitly when needed.
+Array-like values that are not array containers raise `TypeError`, as do arrays
+from different backends. Arrays on different devices raise `ValueError`.
 
 ## Validation contracts
 
