@@ -36,6 +36,7 @@ predictable shape and dtype behavior, independent of the underlying backend.
 """
 
 from .shape import dim, len  # noqa: F401
+from .comparison import array_equal
 
 from .convert import array, asarray, add_axis, to_list, zeros_like
 
@@ -48,6 +49,7 @@ __all__ = (
         "dim"  # len has been left out to avoid conflict with built-in len()
         # it can still be accessed via from onearray.shape import len
     ]
+    + ["array_equal"]
     + ["array", "asarray", "add_axis", "to_list", "zeros_like"]
     + ["sum", "exp", "abs"]
     + ["fft", "ifft", "fftfreq", "fftshift", "ifftshift"]

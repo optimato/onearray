@@ -4,6 +4,7 @@ import onearray as oa
 def test_package_root_exports_supported_primary_api():
     expected = {
         "dim",
+        "array_equal",
         "array",
         "asarray",
         "add_axis",
