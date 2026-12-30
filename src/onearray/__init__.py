@@ -39,6 +39,7 @@ from .shape import dim, len  # noqa: F401
 from .comparison import array_equal
 
 from .convert import array, asarray, add_axis, to_list, zeros_like
+from .manipulation import transpose
 
 from .math import sum, exp, abs
 
@@ -51,6 +52,7 @@ __all__ = (
     ]
     + ["array_equal"]
     + ["array", "asarray", "add_axis", "to_list", "zeros_like"]
+    + ["transpose"]
     + ["sum", "exp", "abs"]
     + ["fft", "ifft", "fftfreq", "fftshift", "ifftshift"]
 )

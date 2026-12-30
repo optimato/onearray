@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added backend-independent `transpose` with NumPy-compatible axis semantics.
 - Added the supported `array_equal` API for shape-and-value comparison of arrays
   on the same backend and device, without implicit conversions or transfers.
 
