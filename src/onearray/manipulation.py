@@ -7,7 +7,7 @@ from ._backend import (
     torch_tensor_types,
 )
 
-__all__ = ["transpose"]
+__all__ = ["transpose", "swapaxes"]
 
 
 def transpose(arr, axes=None):
@@ -46,3 +46,16 @@ def transpose(arr, axes=None):
         return require_numpy().transpose(arr, normalized)
     if isinstance(arr, torch_tensor_types):
         return require_torch().permute(arr, normalized)
+
+
+def swapaxes(arr, axis1, axis2):
+    """Interchange two axes using the input's native backend.
+
+    Negative axes count from the end. Swapping an axis with itself leaves the
+    axis order unchanged. The backend determines axis errors and view behavior.
+    """
+    if isinstance(arr, numpy_array_types):
+        return require_numpy().swapaxes(arr, axis1, axis2)
+    if isinstance(arr, torch_tensor_types):
+        return require_torch().swapaxes(arr, axis1, axis2)
+    raise TypeError("Input must be a numpy array or torch tensor")

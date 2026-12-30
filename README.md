@@ -67,7 +67,7 @@ values = oa.to_list(y)
 - Exact array comparison on the same backend and device with `array_equal`
 - Fourier helpers: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`
 - Shape, axis, list-conversion, and zero-allocation helpers
-- Backend-preserving axis permutation with `transpose`
+- Backend-preserving axis permutation with `transpose` and `swapaxes`
 - Validation for arrays, scalars, and rectangular nested sequences
 
 ## Documentation
