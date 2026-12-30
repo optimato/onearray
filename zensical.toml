@@ -378,7 +378,7 @@ paths = ["src"]
 
 [project.plugins.mkdocstrings.handlers.python.options]
 docstring_style = "numpy"
-filters = ["!^_", "!^(checks|convert|errors|fourier|math)$"]
+filters = ["!^_", "!^(checks|comparison|convert|errors|fourier|manipulation|math)$"]
 inherited_members = true
 members_order = "source"
 show_root_heading = true
@@ -391,9 +391,11 @@ summary = true
 modules = ["src/onearray"]
 exclude = [
   "onearray.checks",
+  "onearray.comparison",
   "onearray.convert",
   "onearray.errors",
   "onearray.fourier",
+  "onearray.manipulation",
   "onearray.math",
 ]
 nav_section_title = "API Reference"
