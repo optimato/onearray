@@ -108,7 +108,7 @@ number of entries in that tuple.
 
 The package root exports the following functions as public API:
 
-- Shape: `dim` and `transpose`.
+- Shape: `dim`, `transpose`, and `swapaxes`.
 - Comparison: `array_equal`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
 - Mathematics: `sum`, `exp`, and `abs`.
@@ -179,6 +179,14 @@ every dimension must appear exactly once. Negative axes are normalized. Missing,
 duplicate, and out-of-range axes raise `ValueError`; non-integer axes raise
 `TypeError`. The result preserves backend and is a view where supported, so it
 may be non-contiguous and may share storage with the input.
+
+### `swapaxes(arr, axis1, axis2)`
+
+Interchanges two axes of a NumPy array or PyTorch tensor without converting the
+input. Negative axes count from the end. Swapping an axis with itself leaves
+the axis order unchanged. OneArray raises `TypeError` for other input types.
+The native `swapaxes` operation determines axis errors and layout support.
+NumPy arrays and strided PyTorch tensors return views that share storage.
 
 ### `infer_shape(value)`
 

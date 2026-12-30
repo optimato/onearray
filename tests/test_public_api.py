@@ -11,6 +11,7 @@ def test_package_root_exports_supported_primary_api():
         "to_list",
         "zeros_like",
         "transpose",
+        "swapaxes",
         "sum",
         "exp",
         "abs",
