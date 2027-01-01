@@ -40,7 +40,18 @@ def test_sqrt_covers_negative_complex_integer_boolean_and_empty_numpy_inputs():
     np.testing.assert_allclose(oa.sqrt(np.array([-1 + 0j])), np.array([1j]))
     assert oa.sqrt(np.array([4], dtype=np.int16)).dtype.kind == "f"
     assert oa.sqrt(np.array([], dtype=float)).shape == (0,)
-    np.testing.assert_array_equal(oa.sqrt(np.array([True, False])), [1.0, 0.0])
+    flags = np.array([True, False])
+    result = oa.sqrt(flags)
+    assert result.dtype == np.sqrt(flags).dtype
+    np.testing.assert_array_equal(result, [1.0, 0.0])
+
+
+@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])
+@pytest.mark.parametrize("dtype", [str, object, "datetime64[D]", "timedelta64[D]"])
+def test_math_helpers_reject_invalid_numpy_dtypes(operation, dtype):
+    source = np.array([1], dtype=dtype)
+    with pytest.raises(TypeError, match="numeric or boolean dtype"):
+        operation(source)
 
 
 @pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])

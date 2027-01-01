@@ -22,6 +22,28 @@ def test_conversion_and_axis_helpers_preserve_torch_backend():
     assert expanded.shape == (2, 1, 3, 1)
 
 
+@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])
+def test_math_helpers_reject_invalid_torch_dtype(operation):
+    source = torch.empty(1, dtype=getattr(torch, "bits8", torch.qint8))
+    with pytest.raises(TypeError, match="numeric or boolean dtype"):
+        operation(source)
+
+
+def test_sqrt_promotes_boolean_tensors_to_default_float():
+    result = oa.sqrt(torch.tensor([True, False]))
+
+    assert result.dtype == torch.get_default_dtype()
+    assert torch.equal(result, torch.tensor([1.0, 0.0]))
+
+
+def test_sqrt_returns_principal_complex_roots():
+    source = torch.tensor([-1 + 0j, 3 - 4j], dtype=torch.complex128)
+    result = oa.sqrt(source)
+
+    assert result.dtype == source.dtype
+    torch.testing.assert_close(result, torch.tensor([1j, 2 - 1j], dtype=source.dtype))
+
+
 def test_sqrt_preserves_zero_dimensional_tensor_and_gradient():
     source = torch.tensor(16.0, requires_grad=True)
     result = oa.sqrt(source)
