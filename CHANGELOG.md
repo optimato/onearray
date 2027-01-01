@@ -9,7 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added backend-preserving elementwise `sqrt`.
+- Added elementwise `sqrt` for NumPy arrays and PyTorch tensors. It preserves
+  shape and device, supports zero-dimensional inputs, and retains PyTorch
+  autograd connections.
+
+### Fixed
+
+- `sum`, `exp`, and `abs` now consistently raise `TypeError` for unsupported
+  input dtypes, including NumPy object and string arrays.
 
 ## [0.1.0-alpha.1] - 2026-10-07
 

@@ -50,6 +50,11 @@ oa.exp(x_np)     # numpy.ndarray
 oa.exp(x_torch)  # torch.Tensor
 ```
 
+Elementwise operations preserve shape and device, including for zero-dimensional inputs.
+For example, `oa.sqrt(oa.array(4.0, mode="numpy"))` returns a zero-dimensional
+NumPy array containing `2.0`. See the [contracts](https://optimato.github.io/onearray/contracts/)
+for dtype promotion, edge-case inputs, and gradients.
+
 Numerical operations do not silently move data between backends. Use `array`
 or `asarray` when you explicitly want to create or convert an array:
 

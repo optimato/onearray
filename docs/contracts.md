@@ -161,14 +161,6 @@ behavior explicitly.
 
 ## Shape contracts
 
-### `sqrt(array)`
-
-Preserves backend and shape. Negative real inputs produce NaN; complex inputs
-use the principal square root; empty inputs remain empty. NumPy promotes integer
-and boolean arrays according to `numpy.sqrt`. PyTorch promotes integer and
-boolean tensors to its default floating dtype. PyTorch gradients follow
-`torch.sqrt`.
-
 ### `infer_shape(value)`
 
 Performs structural validation without conversion or allocation. It returns the
@@ -310,6 +302,30 @@ The detailed numerical contracts must subsequently define:
 return type for multidimensional grids. A scalar `n` returns one NumPy array or
 PyTorch tensor. A tuple `n` returns the backend's `meshgrid` result. Requesting
 `mode="torch_cuda"` without CUDA support raises `RuntimeError`.
+
+### Math input validation
+
+`sum`, `exp`, `abs`, and `sqrt` raise `TypeError` when
+`validation.is_array` rejects the input. This includes Python sequences,
+scalars, and arrays with unsupported dtypes such as NumPy strings or objects.
+For valid inputs, backend-specific operation and device restrictions still apply.
+
+### `sqrt(array)`
+
+Returns the elementwise principal square root with the input's backend,
+device, and shape. Empty inputs remain empty. A zero-dimensional input
+returns a zero-dimensional array or tensor, so the result can be passed
+directly to another numerical function.
+
+Negative real values produce NaN by default. NumPy follows the caller's
+floating-point settings and raises `FloatingPointError` for negative real
+values under `numpy.errstate(invalid="raise")`. Complex inputs use the
+principal complex root.
+
+NumPy follows `numpy.sqrt` dtype promotion for integer and boolean arrays.
+PyTorch promotes integer and boolean tensors to its default floating dtype.
+Floating-point and complex tensors retain their autograd connection. For
+positive real inputs, the derivative is `1 / (2 * sqrt(x))`.
 
 ## Known inconsistencies
 
