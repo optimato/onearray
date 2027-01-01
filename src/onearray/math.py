@@ -130,8 +130,9 @@ def sqrt(arr):
 
     Returns
     -------
-    numpy.ndarray, numpy.generic or torch.Tensor
+    numpy.ndarray or torch.Tensor
         Square roots with the same backend, shape, and device as the input.
+        Zero-dimensional inputs remain zero-dimensional arrays or tensors.
 
     Raises
     ------
@@ -139,9 +140,14 @@ def sqrt(arr):
         If the input is not a NumPy array or PyTorch tensor, or if its dtype
         is not a supported numeric or boolean dtype.
 
+    FloatingPointError
+        If a negative real NumPy input triggers an invalid operation under
+        ``numpy.errstate(invalid="raise")`` or an equivalent setting.
+
     Notes
     -----
-    Negative real values produce NaN by default. Complex inputs use the
+    Negative real values produce NaN by default. NumPy follows the caller's
+    floating-point error settings. Complex inputs use the
     principal square root. Empty arrays are supported.
 
     NumPy applies ``numpy.sqrt`` promotion to integer and boolean arrays.
@@ -153,7 +159,10 @@ def sqrt(arr):
 
     if isinstance(arr, numpy_array_types):
         np = require_numpy()
-        return np.sqrt(arr)
+        result = np.sqrt(arr)
+        if np.isscalar(result):
+            return np.asarray(result)
+        return result
     elif isinstance(arr, torch_tensor_types):
         torch = require_torch()
         return torch.sqrt(arr)

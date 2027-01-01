@@ -20,6 +20,20 @@ def test_sqrt_matches_numpy_and_preserves_backend():
     np.testing.assert_allclose(result, [0.0, 1.0, 2.0])
 
 
+def test_sqrt_preserves_zero_dimensional_numpy_array():
+    result = oa.sqrt(np.array(16.0))
+
+    assert isinstance(result, np.ndarray)
+    assert result.shape == ()
+    assert result.item() == 4.0
+    assert oa.sqrt(result).item() == 2.0
+
+
+def test_sqrt_respects_numpy_invalid_error_setting():
+    with np.errstate(invalid="raise"), pytest.raises(FloatingPointError):
+        oa.sqrt(np.array(-1.0))
+
+
 def test_sqrt_covers_negative_complex_integer_boolean_and_empty_numpy_inputs():
     with np.errstate(invalid="ignore"):
         assert np.isnan(oa.sqrt(np.array([-1.0]))[0])

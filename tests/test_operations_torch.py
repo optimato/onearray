@@ -22,6 +22,20 @@ def test_conversion_and_axis_helpers_preserve_torch_backend():
     assert expanded.shape == (2, 1, 3, 1)
 
 
+def test_sqrt_preserves_zero_dimensional_tensor_and_gradient():
+    source = torch.tensor(16.0, requires_grad=True)
+    result = oa.sqrt(source)
+
+    assert isinstance(result, torch.Tensor)
+    assert result.shape == ()
+    assert result.device == source.device
+    assert result.item() == 4.0
+    assert oa.sqrt(result).item() == 2.0
+
+    result.backward()
+    assert source.grad.item() == pytest.approx(0.125)
+
+
 def test_math_and_fourier_helpers_preserve_torch_backend():
     source = torch.tensor([1.0, 2.0, 3.0, 4.0])
 
