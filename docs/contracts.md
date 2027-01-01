@@ -108,7 +108,8 @@ number of entries in that tuple.
 
 The package root exports the following functions as public API:
 
-- Shape: `dim`.
+- Shape: `dim`, `transpose`, and `swapaxes`.
+- Comparison: `array_equal`.
 - Conversion: `array`, `asarray`, `add_axis`, `to_list`, and `zeros_like`.
 - Mathematics: `sum`, `exp`, `abs`, and `sqrt`.
 - Fourier: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`.
@@ -122,6 +123,16 @@ The deprecated `onearray.checks` compatibility module is not public API and is
 not included in the API reference. Supported OneArray code must use the
 validation API directly. See [Versioning and public API](versioning.md) for the
 complete compatibility policy.
+
+### `array_equal(left, right, equal_nan=False)`
+
+Accepts two numeric or boolean array containers and returns a Python `bool`.
+Equality requires identical shapes and element values, but not identical dtypes
+within a backend. NaNs compare unequal unless `equal_nan` is true, matching
+`numpy.array_equal`. The function never converts its inputs or transfers them
+between devices: callers must use a conversion utility explicitly when needed.
+Array-like values that are not array containers raise `TypeError`, as do arrays
+from different backends. Arrays on different devices raise `ValueError`.
 
 ## Validation contracts
 
@@ -160,6 +171,22 @@ containers. Every public predicate's documentation must state its empty-input
 behavior explicitly.
 
 ## Shape contracts
+
+### `transpose(array, axes=None)`
+
+Follows `numpy.transpose`: omitting `axes` reverses the dimensions; otherwise,
+every dimension must appear exactly once. Negative axes are normalized. Missing,
+duplicate, and out-of-range axes raise `ValueError`; non-integer axes raise
+`TypeError`. The result preserves backend and is a view where supported, so it
+may be non-contiguous and may share storage with the input.
+
+### `swapaxes(arr, axis1, axis2)`
+
+Interchanges two axes of a NumPy array or PyTorch tensor without converting the
+input. Negative axes count from the end. Swapping an axis with itself leaves
+the axis order unchanged. OneArray raises `TypeError` for other input types.
+The native `swapaxes` operation determines axis errors and layout support.
+NumPy arrays and strided PyTorch tensors return views that share storage.
 
 ### `infer_shape(value)`
 

@@ -129,6 +129,18 @@ Numerical operations never convert their inputs or choose a backend on the
 caller's behalf. This keeps allocation and data movement explicit while allowing
 the numerical code itself to remain backend-independent.
 
+The same rule applies to `array_equal`: both arguments must already be array
+containers on the same backend and device. It raises `TypeError` for Python
+scalars, sequences, or arrays from different backends, and `ValueError` for
+arrays on different devices. Convert either argument explicitly before the
+comparison when necessary:
+
+```python
+left = oa.asarray([1, 2, 3], mode="numpy")
+right = oa.asarray([1, 2, 3], mode="numpy")
+oa.array_equal(left, right)
+```
+
 ## Frequency grids
 
 `fftfreq` creates frequency coordinates for a selected backend. With a scalar
