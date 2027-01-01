@@ -50,6 +50,11 @@ oa.exp(x_np)     # numpy.ndarray
 oa.exp(x_torch)  # torch.Tensor
 ```
 
+Elementwise operations preserve shape and device, including for zero-dimensional inputs.
+For example, `oa.sqrt(oa.array(4.0, mode="numpy"))` returns a zero-dimensional
+NumPy array containing `2.0`. See the [contracts](https://optimato.github.io/onearray/contracts/)
+for dtype promotion, edge-case inputs, and gradients.
+
 Numerical operations do not silently move data between backends. Use `array`
 or `asarray` when you explicitly want to create or convert an array:
 
@@ -63,7 +68,7 @@ values = oa.to_list(y)
 
 - NumPy and PyTorch support, including CUDA tensors where PyTorch supports the operation
 - Explicit array creation and conversion with `array` and `asarray`
-- Backend-preserving math helpers: `sum`, `exp`, and `abs`
+- Backend-preserving math helpers: `sum`, `exp`, `abs`, and `sqrt`
 - Exact array comparison on the same backend and device with `array_equal`
 - Fourier helpers: `fft`, `ifft`, `fftfreq`, `fftshift`, and `ifftshift`
 - Shape, axis, list-conversion, and zero-allocation helpers

@@ -13,7 +13,48 @@ def test_math_helpers_preserve_numpy_backend_and_values():
     np.testing.assert_array_equal(oa.abs(source), np.array([1.0, 0.0, 1.0]))
 
 
-@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs])
+def test_sqrt_matches_numpy_and_preserves_backend():
+    source = np.array([0.0, 1.0, 4.0])
+    result = oa.sqrt(source)
+    assert isinstance(result, np.ndarray)
+    np.testing.assert_allclose(result, [0.0, 1.0, 2.0])
+
+
+def test_sqrt_preserves_zero_dimensional_numpy_array():
+    result = oa.sqrt(np.array(16.0))
+
+    assert isinstance(result, np.ndarray)
+    assert result.shape == ()
+    assert result.item() == 4.0
+    assert oa.sqrt(result).item() == 2.0
+
+
+def test_sqrt_respects_numpy_invalid_error_setting():
+    with np.errstate(invalid="raise"), pytest.raises(FloatingPointError):
+        oa.sqrt(np.array(-1.0))
+
+
+def test_sqrt_covers_negative_complex_integer_boolean_and_empty_numpy_inputs():
+    with np.errstate(invalid="ignore"):
+        assert np.isnan(oa.sqrt(np.array([-1.0]))[0])
+    np.testing.assert_allclose(oa.sqrt(np.array([-1 + 0j])), np.array([1j]))
+    assert oa.sqrt(np.array([4], dtype=np.int16)).dtype.kind == "f"
+    assert oa.sqrt(np.array([], dtype=float)).shape == (0,)
+    flags = np.array([True, False])
+    result = oa.sqrt(flags)
+    assert result.dtype == np.sqrt(flags).dtype
+    np.testing.assert_array_equal(result, [1.0, 0.0])
+
+
+@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])
+@pytest.mark.parametrize("dtype", [str, object, "datetime64[D]", "timedelta64[D]"])
+def test_math_helpers_reject_invalid_numpy_dtypes(operation, dtype):
+    source = np.array([1], dtype=dtype)
+    with pytest.raises(TypeError, match="numeric or boolean dtype"):
+        operation(source)
+
+
+@pytest.mark.parametrize("operation", [oa.sum, oa.exp, oa.abs, oa.sqrt])
 def test_math_helpers_reject_non_array_inputs(operation):
     with pytest.raises(TypeError):
         operation([1, 2])

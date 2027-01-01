@@ -41,7 +41,7 @@ from .comparison import array_equal
 from .convert import array, asarray, add_axis, to_list, zeros_like
 from .manipulation import transpose, swapaxes
 
-from .math import sum, exp, abs
+from .math import sum, exp, abs, sqrt
 
 from .fourier import fft, ifft, fftfreq, fftshift, ifftshift
 
@@ -53,6 +53,6 @@ __all__ = (
     + ["array_equal"]
     + ["array", "asarray", "add_axis", "to_list", "zeros_like"]
     + ["transpose", "swapaxes"]
-    + ["sum", "exp", "abs"]
+    + ["sum", "exp", "abs", "sqrt"]
     + ["fft", "ifft", "fftfreq", "fftshift", "ifftshift"]
 )
